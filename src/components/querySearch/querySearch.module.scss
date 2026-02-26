@@ -1,0 +1,152 @@
+/* גריד ראשי */
+.formGrid {
+  display: flex;
+  gap: 4rem; /* Increased gap for a cleaner look on wide screens */
+  align-items: center; /* Changed from flex-end to flex-start for top alignment */
+  justify-content: flex-start; /* Keeps the whole form pinned to the right */
+  width: 100%;
+  max-width: 900px; /* Limits how far the two columns can drift apart */
+  direction: rtl;
+}
+
+/* עמודת תאריכים */
+.dateColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  /* Align to right (start) in RTL */
+  flex: 1;
+}
+
+
+.radioBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldInput {
+  width: 3rem;
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* אזור מס"ב / זה"ב */
+.clearingSection {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  justify-content: start;
+  display: flex;
+  gap: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+p {
+  color: var(--igds-light-ref-dawn-blue-800);
+  font: 1rem, rubik;
+}
+
+.typeSection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.typeTitle {
+  font-weight: 600;
+}
+
+/* Shared width for both Inputs and DatePickers */
+.fieldInput {
+  width: 100% !important;
+  max-width: 400px;
+  /* Use your preferred constant width here */
+  box-sizing: border-box;
+}
+
+.datePickerField {
+  width: 100% !important;
+  max-width: 400px;
+  /* Use your preferred constant width here */
+  box-sizing: border-box;
+}
+
+/* Force the internal IGDS wrapper of the DatePicker to fill the 400px */
+.datePickerField :global(.igds-date-picker),
+.datePickerField :global(.igds-input-wrapper) {
+  width: 100% !important;
+}
+
+/* Alignment for the columns */
+.inputColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  /* Align to right (start) in RTL */
+  flex: 1;
+}
+
+.dateColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  /* Align to right (start) in RTL */
+  flex: 1;
+}
+
+.dateText{
+  font-size: 0.85rem;
+  margin-bottom: 0;
+  margin-top: 2rem;
+  justify-self: start;
+}
+
+
+.container {
+  display: flex;
+  flex-wrap: wrap;     /* מאפשר ירידת שורה במסכים קטנים */
+  gap: 1.5rem;         /* הרווח בין שני השדות */
+  direction: rtl;
+  width: 100%;
+  justify-content: flex-start; /* מבטיח שהרווח העודף יהיה בסוף השורה */
+}
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  height: fit-content; /* מאפשר לשדה להתאים לגובה התוכן שלו */
+  
+  /* קביעת הגודל האבסולוטי */
+  flex: none;          /* מונע מהשדה להתרחב או להתכווץ */
+  width: 200px;        /* הגודל הקבוע שביקשת */
+  justify-items: start; /* Align to right (start) in RTL */
+  input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    height: 40px;
+    box-sizing: border-box;
+  }
+}
+
+/* מעבר לטור רק במסכים קטנים מאוד (מתחת ל-640 פיקסלים בערך) */
+@media (max-width: 40rem) {
+  .inputWrapper {
+    width: 100%;       /* במסך קטן השדה יתפרס על כל הרוחב וירד שורה */
+    max-width: none;
+  }
+}
+

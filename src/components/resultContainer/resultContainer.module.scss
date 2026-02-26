@@ -1,0 +1,40 @@
+.flexVision {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+.resultsContainer {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  flex-direction: column;
+  align-items: center;
+  background-color: #fff;
+  padding: 2% 0px;
+  margin-top: 0.5rem;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+
+  .resultsContent {
+    width: 90%;
+  }
+
+  .table {
+    max-width: 2px !important;
+    margin: 0.2rem;
+
+    .flexVision {
+      width: 90% !important;
+      margin-right: 5%;
+    }
+  }
+}
+
+.accountbox {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
